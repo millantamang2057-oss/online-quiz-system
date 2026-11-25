@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Student Results Dashboard</title>
+
+    <link rel="stylesheet" href="/dashboard.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Student Results Dashboard</h1>
+      <h2>Kyungdong University</h2>
+      <p>Department of Smart Computing</p>
+    </header>
+
+    <main class="container">
+      <h2>Quiz Performance Overview</h2>
+
+      <!-- Statistics Cards -->
+
+      <section class="statistics">
+        <div class="stat-card">
+          <h3>Total Attempts</h3>
+          <p id="totalStudents">0</p>
+        </div>
+
+        <div class="stat-card passed">
+          <h3>Passed</h3>
+          <p id="passedStudents">0</p>
+        </div>
+
+        <div class="stat-card failed">
+          <h3>Failed</h3>
+          <p id="failedStudents">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Average Score</h3>
+          <p id="averageScore">0%</p>
+        </div>
+      </section>
+
+      <!-- Student Results Table -->
+
+      <section class="table-section">
+        <h2>Student Quiz Records</h2>
+
+        <p id="dashboardMessage"></p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Record ID</th>
+                <th>Student Name</th>
+                <th>Student ID</th>
+                <th>Score</th>
+                <th>Percentage</th>
+                <th>Result</th>
+                <th>Submitted At (UTC)</th>
+              </tr>
+            </thead>
+
+            <tbody id="resultsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Navigation Buttons -->
+
+      <div class="buttons">
+        <a href="/" class="button"> Back to Quiz </a>
+
+        <button onclick="loadResults()">Refresh Results</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Online Quiz System</p>
+      <p>Web Design Final Project</p>
+    </footer>
+
+    <script>
+      async function loadResults() {
+        const message = document.getElementById("dashboardMessage");
+
+        try {
+          const response = await fetch("/results");
+
+          if (!response.ok) {
+            throw new Error("Unable to load results");
+          }
+
+          const results = await response.json();
+
+          const table = document.getElementById("resultsTable");
+
+          table.innerHTML = "";
+
+          let passed = 0;
+          let failed = 0;
+          let totalPercentage = 0;
+
+          results.forEach((student) => {
+            const percentage = (student.score / student.total_questions) * 100;
+
+            totalPercentage += percentage;
+
+            if (student.result === "Pass") {
+              passed++;
+            } else {
+              failed++;
+            }
+
+            const row = document.createElement("tr");
+
+            const values = [
+              student.id,
+              student.student_name,
+              student.student_id,
+              student.score + "/" + student.total_questions,
+              percentage.toFixed(0) + "%",
+              student.result,
+              student.submitted_at,
+            ];
+
+            values.forEach((value, index) => {
+              const cell = document.createElement("td");
+
+              cell.textContent = value;
+
+              if (index === 5) {
+                cell.className =
+                  student.result === "Pass" ? "pass-text" : "fail-text";
+              }
+
+              row.appendChild(cell);
+            });
+
+            table.appendChild(row);
+          });
+
+          document.getElementById("totalStudents").textContent = results.length;
+
+          document.getElementById("passedStudents").textContent = passed;
+
+          document.getElementById("failedStudents").textContent = failed;
+
+          const average =
+            results.length > 0 ? totalPercentage / results.length : 0;
+
+          document.getElementById("averageScore").textContent =
+            average.toFixed(1) + "%";
+
+          message.textContent =
+            results.length === 0
+              ? "No quiz results found."
+              : "Results loaded successfully.";
+        } catch (error) {
+          console.error(error);
+
+          message.textContent = "Unable to retrieve database records.";
+        }
+      }
+
+      loadResults();
+    </script>
+  </body>
+</html>

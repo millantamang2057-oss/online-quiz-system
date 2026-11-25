@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Online Quiz System</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Website Header -->
+    <header>
+      <h1>Online Quiz System</h1>
+      <h2>Kyungdong University</h2>
+      <p>Department of Smart Computing</p>
+    </header>
+
+    <main class="container">
+      <!-- Registration Section -->
+      <section id="registrationSection">
+        <h2>Welcome to our Web Design Quiz!</h2>
+
+        <p>Test your knowledge of HTML, CSS and JavaScript.</p>
+
+        <h3>Quiz Instructions</h3>
+
+        <ul>
+          <li>Total Questions: 10</li>
+          <li>Time Limit: 10 Minutes</li>
+          <li>Each Question: 1 Mark</li>
+          <li>Passing Marks: 6 out of 10</li>
+          <li>No negative marking</li>
+        </ul>
+
+        <hr />
+
+        <h3>Student Registration</h3>
+
+        <form id="studentForm">
+          <label for="studentName"> Full Name: </label>
+
+          <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your full name"
+            required
+          />
+
+          <label for="studentId"> Student ID: </label>
+
+          <input
+            type="text"
+            id="studentId"
+            placeholder="Enter your student ID"
+            required
+          />
+
+          <button type="submit">Start Quiz</button>
+        </form>
+      </section>
+
+      <!-- Quiz Section -->
+      <section id="quizSection" class="hidden">
+        <div class="quiz-info">
+          <p id="questionNumber"></p>
+
+          <p id="timer">Time Left: 10:00</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+          <div id="progressBar"></div>
+        </div>
+
+        <!-- Question -->
+        <h2 id="questionText"></h2>
+
+        <!-- Answer Options -->
+        <div id="optionsContainer"></div>
+
+        <p id="answeredCount"></p>
+
+        <!-- Navigation Buttons -->
+        <div class="button-group">
+          <button id="prevBtn">Previous</button>
+
+          <button id="nextBtn">Next</button>
+
+          <button id="submitBtn">Submit Quiz</button>
+        </div>
+      </section>
+
+      <!-- Result Section -->
+      <section id="resultSection" class="hidden">
+        <h2>Quiz Result</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Student Name</td>
+              <td id="resultName"></td>
+            </tr>
+
+            <tr>
+              <td>Student ID</td>
+              <td id="resultId"></td>
+            </tr>
+
+            <tr>
+              <td>Total Questions</td>
+              <td>10</td>
+            </tr>
+
+            <tr>
+              <td>Correct Answers</td>
+              <td id="correctAnswers"></td>
+            </tr>
+
+            <tr>
+              <td>Incorrect Answers</td>
+              <td id="incorrectAnswers"></td>
+            </tr>
+
+            <tr>
+              <td>Unanswered Questions</td>
+              <td id="unansweredQuestions"></td>
+            </tr>
+
+            <tr>
+              <td>Percentage</td>
+              <td id="percentage"></td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <th>Final Result</th>
+              <th id="resultStatus"></th>
+            </tr>
+          </tfoot>
+        </table>
+
+        <h3>Answer Review</h3>
+
+        <div id="answerReview"></div>
+
+        <button id="restartBtn">Restart Quiz</button>
+      </section>
+      <div style="text-align: center; margin: 25px">
+        <a
+          href="/dashboard"
+          style="
+            background-color: #12365b;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+          "
+        >
+          View Student Results
+        </a>
+      </div>
+    </main>
+
+    <!-- Website Footer -->
+    <footer>
+      <p>&copy; 2026 Online Quiz System | Kyungdong University</p>
+
+      <p>Web Design Final Project</p>
+    </footer>
+
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,334 @@
+/* Universal Styling */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Website Background */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #eaf7ff;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* Website Header */
+
+header {
+  background-color: #1769aa;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+header h2 {
+  margin: 10px 0;
+}
+
+header p {
+  margin: 5px;
+}
+
+/* Main Container */
+
+.container {
+  width: 90%;
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Headings */
+
+h2 {
+  color: #1769aa;
+}
+
+header h2 {
+  color: white;
+}
+
+h3 {
+  color: #24577a;
+}
+
+/* Paragraphs and Instructions */
+
+p {
+  line-height: 1.6;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 25px 0;
+}
+
+/* Registration Form */
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+input[type="text"]:focus {
+  outline: 2px solid #87ceeb;
+  border-color: #1769aa;
+}
+
+/* Buttons */
+
+button {
+  background-color: #1769aa;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #104c80;
+}
+
+button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+#studentForm button {
+  width: 100%;
+}
+
+/* Hide Sections */
+
+.hidden {
+  display: none;
+}
+
+/* Quiz Information */
+
+.quiz-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+#timer {
+  color: #d32f2f;
+  font-size: 18px;
+}
+
+/* Progress Bar */
+
+.progress-container {
+  width: 100%;
+  height: 12px;
+  background-color: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background-color: #1769aa;
+  transition: width 0.3s;
+}
+
+/* Quiz Options */
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #f4f9fd;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 12px 0;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.option:hover {
+  background-color: #dff2ff;
+}
+
+.option:has(input:checked) {
+  background-color: #d4eaff;
+  border-color: #1769aa;
+}
+
+.option input {
+  accent-color: #1769aa;
+}
+
+/* Navigation Buttons */
+
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#submitBtn {
+  background-color: #218838;
+}
+
+#submitBtn:hover {
+  background-color: #17692b;
+}
+
+#answeredCount {
+  color: #666;
+  font-size: 14px;
+}
+
+/* Result Table */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 12px;
+  text-align: left;
+}
+
+thead {
+  background-color: #1769aa;
+  color: white;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #eaf7ff;
+}
+
+tfoot {
+  background-color: #dceeff;
+  font-weight: bold;
+}
+
+/* Pass and Fail */
+
+.pass {
+  color: green;
+  font-weight: bold;
+}
+
+.fail {
+  color: red;
+  font-weight: bold;
+}
+
+/* Answer Review */
+
+.review-item {
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 6px;
+  background-color: #f4f9fd;
+  border-left: 5px solid #1769aa;
+}
+
+.review-item.correct {
+  border-left-color: green;
+}
+
+.review-item.incorrect {
+  border-left-color: red;
+}
+
+.review-item.unanswered {
+  border-left-color: orange;
+}
+
+#restartBtn {
+  width: 100%;
+}
+
+/* Website Footer */
+
+footer {
+  background-color: #1769aa;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}
+
+footer p {
+  margin: 5px;
+  font-size: 14px;
+}
+
+/* Mobile Responsive Design */
+
+@media screen and (max-width: 600px) {
+  header h1 {
+    font-size: 26px;
+  }
+
+  .container {
+    width: 95%;
+    padding: 18px;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .button-group button {
+    width: 100%;
+  }
+
+  .quiz-info {
+    font-size: 14px;
+  }
+
+  #timer {
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+}
