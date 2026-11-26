@@ -1,5 +1,7 @@
 # Online Quiz System
 
+[Open the live quiz](https://online-quiz-system-sooty-nine.vercel.app/) · [Admin dashboard](https://online-quiz-system-sooty-nine.vercel.app/dashboard)
+
 ## Kyungdong University
 
 Department of Smart Computing
@@ -75,7 +77,7 @@ set `DATABASE_URL`, `QUIZ_SECRET_KEY`, `QUIZ_ADMIN_PASSWORD_HASH`, and
 `python database.py` to create the results table before serving requests.
 Local development uses SQLite when no database URL is configured.
 
-## Website Addresses
+## Local development addresses
 
 Quiz Homepage:
 http://127.0.0.1:5001/
