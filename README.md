@@ -13,7 +13,7 @@ Web Design Final Project
 The Online Quiz System is a full-stack web application
 that allows students to register, answer multiple-choice
 questions, calculate their scores and store quiz results
-in an SQLite database.
+in PostgreSQL on Vercel or SQLite during local development.
 
 ## Features
 
@@ -24,7 +24,7 @@ in an SQLite database.
 - Automatic score calculation
 - Pass and Fail evaluation
 - Answer review
-- SQLite database storage
+- Persistent quiz results
 - Student Results Dashboard
 
 ## Technologies Used
@@ -34,7 +34,7 @@ in an SQLite database.
 - JavaScript
 - Python
 - Flask
-- SQLite
+- SQLite and PostgreSQL
 - Git and GitHub
 
 ## Installation Instructions
@@ -85,7 +85,7 @@ Local development uses SQLite when no database URL is configured.
 
 ## Database
 
-Database Name: quiz.db
+Local SQLite file: `quiz.db`
 
 Table Name: quiz_results
 
@@ -105,7 +105,7 @@ Frontend: HTML, CSS and JavaScript
 
 Backend: Python Flask
 
-Database: SQLite
+Database: SQLite locally and PostgreSQL on Vercel
 
 ## Limitations
 
