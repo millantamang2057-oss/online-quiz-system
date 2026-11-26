@@ -1,0 +1,115 @@
+
+import os
+import secrets
+import hmac
+
+from datetime import timedelta
+from functools import wraps
+from dotenv import load_dotenv
+
+from flask import (
+    request, session, redirect, url_for,
+    render_template, jsonify, abort
+)
+
+from werkzeug.security import check_password_hash
+
+
+# Protect administrator pages
+def admin_required(function):
+    @wraps(function)
+    def wrapper(*args, **kwargs):
+
+        if not session.get("admin_logged_in"):
+
+            if request.path == "/results":
+                return jsonify({"error": "Unauthorized"}), 401
+
+            return redirect(url_for("admin_login"))
+
+        return function(*args, **kwargs)
+
+    return wrapper
+
+
+def init_admin(app):
+
+    load_dotenv()
+
+    app.config.update(
+        SECRET_KEY=os.environ["QUIZ_SECRET_KEY"],
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=os.getenv("QUIZ_HTTPS") == "1",
+        PERMANENT_SESSION_LIFETIME=timedelta(minutes=30)
+    )
+
+    password_hash = os.environ["QUIZ_ADMIN_PASSWORD_HASH"]
+
+    def csrf_token():
+        if "csrf_token" not in session:
+            session["csrf_token"] = secrets.token_urlsafe(32)
+
+        return session["csrf_token"]
+
+    def verify_csrf():
+        expected = session.get("csrf_token", "")
+        received = request.form.get("csrf_token", "")
+
+        if not expected or not hmac.compare_digest(
+            expected.encode(), received.encode()
+        ):
+            abort(400)
+
+    @app.route("/admin/login", methods=["GET", "POST"])
+    def admin_login():
+
+        error = None
+
+        if request.method == "POST":
+
+            verify_csrf()
+
+            username = request.form.get("username", "")
+            password = request.form.get("password", "")
+
+            if username == "admin" and check_password_hash(
+                password_hash, password
+            ):
+                session.clear()
+                session["admin_logged_in"] = True
+                session.permanent = True
+
+                return redirect("/dashboard")
+
+            error = "Invalid username or password."
+
+        return render_template(
+            "admin_login.html",
+            error=error,
+            csrf_token=csrf_token()
+        )
+
+    @app.route("/admin/logout", methods=["GET", "POST"])
+    @admin_required
+    def admin_logout():
+
+        if request.method == "POST":
+            verify_csrf()
+            session.clear()
+            return redirect(url_for("admin_login"))
+
+        return render_template(
+            "admin_login.html",
+            logout=True,
+            csrf_token=csrf_token()
+        )
+
+    @app.after_request
+    def prevent_admin_cache(response):
+        if request.path.startswith("/admin/") or request.path in (
+            "/dashboard", "/results"
+        ):
+            response.headers["Cache-Control"] = "no-store"
+
+        return response

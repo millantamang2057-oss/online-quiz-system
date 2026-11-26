@@ -1,0 +1,4 @@
+{
+  "framework": "flask",
+  "buildCommand": "python database.py"
+}

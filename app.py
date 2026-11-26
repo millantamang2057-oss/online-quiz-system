@@ -1,12 +1,9 @@
-
+from admin_auth import init_admin, admin_required
 from flask import Flask, send_from_directory, request, jsonify
-import sqlite3
-from pathlib import Path
+from database import engine, quiz_results
 
 app = Flask(__name__)
-
-DB_PATH = Path(__file__).parent / "quiz.db"
-
+init_admin(app)
 
 # Display the homepage
 @app.route("/")
@@ -53,24 +50,14 @@ def save_result():
 
     result = "Pass" if score >= 6 else "Fail"
 
-    connection = sqlite3.connect(DB_PATH)
-    cursor = connection.cursor()
-
-    cursor.execute("""
-        INSERT INTO quiz_results
-        (student_name, student_id, score,
-         total_questions, result)
-        VALUES (?, ?, ?, ?, ?)
-    """, (
-        student_name.strip(),
-        student_id.strip(),
-        score,
-        total_questions,
-        result
-    ))
-
-    connection.commit()
-    connection.close()
+    with engine.begin() as connection:
+        connection.execute(quiz_results.insert().values(
+            student_name=student_name.strip(),
+            student_id=student_id.strip(),
+            score=score,
+            total_questions=total_questions,
+            result=result,
+        ))
 
     return jsonify({
         "message": "Result saved successfully!",
@@ -80,22 +67,25 @@ def save_result():
 
 # Display all saved results
 @app.route("/results")
+@admin_required
 def results():
 
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-
-    records = connection.execute(
-        "SELECT * FROM quiz_results ORDER BY id DESC"
-    ).fetchall()
-
-    connection.close()
-
-    return jsonify([dict(record) for record in records])
+    with engine.connect() as connection:
+        records = connection.execute(
+            quiz_results.select().order_by(quiz_results.c.id.desc())
+        ).mappings()
+        results_list = []
+        for record in records:
+            row = dict(record)
+            if row["submitted_at"] is not None:
+                row["submitted_at"] = row["submitted_at"].isoformat(sep=" ")
+            results_list.append(row)
+    return jsonify(results_list)
 
 
 # Display Student Results Dashboard
 @app.route("/dashboard")
+@admin_required
 def dashboard():
     return send_from_directory(
         app.root_path, "results.html"

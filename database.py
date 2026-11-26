@@ -1,33 +1,36 @@
-
-import sqlite3
+import os
 from pathlib import Path
 
-# Database file location
-DB_PATH = Path(__file__).parent / "quiz.db"
-
-# Connect to the database
-connection = sqlite3.connect(DB_PATH)
-
-# Create a cursor
-cursor = connection.cursor()
-
-# Create the quiz results table
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS quiz_results (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    student_name TEXT NOT NULL,
-    student_id TEXT NOT NULL,
-    score INTEGER NOT NULL,
-    total_questions INTEGER NOT NULL,
-    result TEXT NOT NULL,
-    submitted_at DATETIME DEFAULT CURRENT_TIMESTAMP
+from dotenv import load_dotenv
+from sqlalchemy import (
+    Column, DateTime, Integer, MetaData, Table, Text, create_engine, func
 )
-""")
+from sqlalchemy.engine import make_url
 
-# Save changes
-connection.commit()
+load_dotenv()
+database_url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL")
+if database_url:
+    url = make_url(database_url)
+    if url.drivername in {"postgres", "postgresql"}:
+        url = url.set(drivername="postgresql+psycopg")
+elif os.getenv("VERCEL"):
+    raise RuntimeError("Connect a PostgreSQL database and set DATABASE_URL.")
+else:
+    url = f"sqlite:///{Path(__file__).with_name('quiz.db')}"
 
-# Close the database connection
-connection.close()
+engine = create_engine(url, pool_pre_ping=True)
+metadata = MetaData()
+quiz_results = Table(
+    "quiz_results", metadata,
+    Column("id", Integer, primary_key=True),
+    Column("student_name", Text, nullable=False),
+    Column("student_id", Text, nullable=False),
+    Column("score", Integer, nullable=False),
+    Column("total_questions", Integer, nullable=False),
+    Column("result", Text, nullable=False),
+    Column("submitted_at", DateTime, server_default=func.current_timestamp()),
+)
 
-print("Database created successfully!")
+if __name__ == "__main__":
+    metadata.create_all(engine)
+    print("Database created successfully!")

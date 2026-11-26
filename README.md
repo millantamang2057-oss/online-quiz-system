@@ -40,6 +40,15 @@ in an SQLite database.
 Install Python 3.9 or newer before running the project.
 A currently supported Python version is recommended.
 
+After installing the requirements and before starting the server, create a local
+`.env` file with `QUIZ_SECRET_KEY` and `QUIZ_ADMIN_PASSWORD_HASH`. Run these
+commands in the activated environment to generate the respective values.
+
+    python -c "import secrets; print(secrets.token_hex(32))"
+    python -c "import getpass; from werkzeug.security import generate_password_hash; print(generate_password_hash(getpass.getpass(), method='pbkdf2:sha256'))"
+
+Sign in to the dashboard with the username `admin` and your chosen password.
+
 ### macOS
 
     python3 -m venv venv
@@ -57,6 +66,14 @@ A currently supported Python version is recommended.
     python app.py
 
 Use Command Prompt for the Windows instructions.
+
+## Vercel deployment
+
+Import the repository using the Flask preset. Connect a PostgreSQL database and
+set `DATABASE_URL`, `QUIZ_SECRET_KEY`, `QUIZ_ADMIN_PASSWORD_HASH`, and
+`QUIZ_HTTPS=1` in the production environment. Set the build command to
+`python database.py` to create the results table before serving requests.
+Local development uses SQLite when no database URL is configured.
 
 ## Website Addresses
 
@@ -96,8 +113,7 @@ Database: SQLite
 ## Limitations
 
 This project is designed for local educational
-demonstration. It does not include administrator
-authentication or secure server-side exam scoring.
+demonstration. Quiz scoring runs in the browser.
 
 Use fictional student information for testing.
 
