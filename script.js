@@ -81,7 +81,8 @@ let studentId = "";
 
 let selectedAnswers = [];
 
-let timeLeft = 600;
+const quizDurationMs = 10 * 60 * 1000;
+let deadline;
 
 let timerInterval;
 
@@ -140,8 +141,6 @@ studentForm.addEventListener("submit", function (event) {
 
   selectedAnswers = new Array(questions.length).fill(null);
 
-  timeLeft = 600;
-
   quizFinished = false;
 
   registrationSection.classList.add("hidden");
@@ -191,6 +190,11 @@ function showQuestion() {
     // Save selected answer
 
     radio.addEventListener("change", function () {
+      if (Date.now() >= deadline) {
+        updateTimer();
+        return;
+      }
+
       selectedAnswers[currentQuestion] = index;
 
       updateAnsweredCount();
@@ -270,24 +274,19 @@ function updateAnsweredCount() {
 function startTimer() {
   clearInterval(timerInterval);
 
+  deadline = Date.now() + quizDurationMs;
+  timerInterval = setInterval(updateTimer, 1000);
   updateTimer();
-
-  timerInterval = setInterval(function () {
-    timeLeft--;
-
-    updateTimer();
-
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-
-      finishQuiz();
-
-      alert("Time is up! Your quiz has been submitted.");
-    }
-  }, 1000);
 }
 
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden && !quizSection.classList.contains("hidden")) {
+    updateTimer();
+  }
+});
+
 function updateTimer() {
+  const timeLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
   const minutes = Math.floor(timeLeft / 60);
 
   const seconds = timeLeft % 60;
@@ -297,6 +296,10 @@ function updateTimer() {
     String(minutes).padStart(2, "0") +
     ":" +
     String(seconds).padStart(2, "0");
+
+  if (timeLeft === 0) {
+    finishQuiz();
+  }
 }
 
 // ========================================
@@ -381,7 +384,10 @@ function finishQuiz() {
   }
 
   showAnswerReview();
-  saveQuizResult(score);
+  restartBtn.disabled = true;
+  saveQuizResult(score).finally(() => {
+    restartBtn.disabled = false;
+  });
 }
 
 // ========================================
@@ -453,8 +459,6 @@ restartBtn.addEventListener("click", function () {
 
   selectedAnswers = [];
 
-  timeLeft = 600;
-
   quizFinished = false;
 
   resultSection.classList.add("hidden");
@@ -469,6 +473,8 @@ restartBtn.addEventListener("click", function () {
 // ========================================
 
 async function saveQuizResult(score) {
+  const status = document.getElementById("saveStatus");
+  status.textContent = "Saving your result…";
   try {
     const response = await fetch("/save_result", {
       method: "POST",
@@ -487,15 +493,12 @@ async function saveQuizResult(score) {
     const data = await response.json();
 
     if (response.ok) {
-      console.log("Result saved successfully!");
-      alert("Your quiz result has been saved to the database.");
+      status.textContent = "Your quiz result has been saved.";
     } else {
-      alert("Result could not be saved: " + data.message);
+      status.textContent = "Result could not be saved: " + data.message;
     }
   } catch (error) {
     console.error("Database error:", error);
-    alert(
-      "Unable to connect to the server. Result saving could not be confirmed.",
-    );
+    status.textContent = "Unable to confirm that your result was saved.";
   }
 }

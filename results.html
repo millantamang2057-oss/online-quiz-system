@@ -75,6 +75,7 @@
         <a href="/" class="button"> Back to Quiz </a>
 
         <button onclick="loadResults()">Refresh Results</button>
+        <a href="/admin/logout" class="button">Log out</a>
       </div>
     </main>
 
@@ -89,6 +90,11 @@
 
         try {
           const response = await fetch("/results");
+
+          if (response.status === 401) {
+            window.location.replace("/admin/login");
+            return;
+          }
 
           if (!response.ok) {
             throw new Error("Unable to load results");
