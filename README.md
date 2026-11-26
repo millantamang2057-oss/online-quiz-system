@@ -77,16 +77,11 @@ set `DATABASE_URL`, `QUIZ_SECRET_KEY`, `QUIZ_ADMIN_PASSWORD_HASH`, and
 `python database.py` to create the results table before serving requests.
 Local development uses SQLite when no database URL is configured.
 
-## Local development addresses
+## Live website links
 
-Quiz Homepage:
-http://127.0.0.1:5001/
-
-Student Results Dashboard:
-http://127.0.0.1:5001/dashboard
-
-Database JSON Results:
-http://127.0.0.1:5001/results
+- [Quiz homepage](https://online-quiz-system-sooty-nine.vercel.app/) — start a quiz.
+- [Student results dashboard](https://online-quiz-system-sooty-nine.vercel.app/dashboard) — sign in as an administrator to view scores.
+- [Database results (JSON)](https://online-quiz-system-sooty-nine.vercel.app/results) — open this link after signing in to the dashboard in the same browser.
 
 ## Database
 
