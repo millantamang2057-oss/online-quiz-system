@@ -2,7 +2,7 @@
 
 [Open the live quiz](https://online-quiz-system-sooty-nine.vercel.app/) · [Admin dashboard](https://online-quiz-system-sooty-nine.vercel.app/dashboard)
 
-## Kyungdong University
+## Kyungdong University Global
 
 Department of Smart Computing
 
