@@ -1,8 +1,8 @@
 // ========================================
 // 1. Quiz Questions Array
 // ========================================
-
-const questions = [
+//Start Quiz,
+const questionBank = [
   {
     question: "What does HTML stand for?",
     options: [
@@ -72,7 +72,7 @@ const questions = [
 // ========================================
 // 2. Quiz Variables
 // ========================================
-
+let questions = [];
 let currentQuestion = 0;
 
 let studentName = "";
@@ -137,8 +137,15 @@ studentForm.addEventListener("submit", function (event) {
     return;
   }
 
-  currentQuestion = 0;
+  // Make a fresh copy and shuffle it once for this quiz attempt.
+  questions = [...questionBank];
 
+  for (let i = questions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [questions[i], questions[j]] = [questions[j], questions[i]];
+  }
+
+  currentQuestion = 0;
   selectedAnswers = new Array(questions.length).fill(null);
 
   quizFinished = false;
