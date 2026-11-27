@@ -110,5 +110,4 @@ def dashboard_css():
 # Start the server
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
-DELETE FROM quiz_results;
-SELECT COUNT(*) AS remaining_attempts FROM quiz_results;
+
