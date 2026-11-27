@@ -11,6 +11,7 @@ def home():
     return send_from_directory(app.root_path, "index.html")
 
 
+@app.route("/public/quiz-qr.png")
 @app.route("/quiz-qr.png")
 def quiz_qr():
     return send_from_directory(app.root_path, "public/quiz-qr.png")

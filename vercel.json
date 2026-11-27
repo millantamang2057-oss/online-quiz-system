@@ -1,4 +1,7 @@
 {
   "framework": "flask",
+  "rewrites": [
+    { "source": "/public/quiz-qr.png", "destination": "/quiz-qr.png" }
+  ],
   "buildCommand": "python database.py"
 }
