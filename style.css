@@ -80,6 +80,18 @@ hr {
 
 /* Registration Form */
 
+.join-quiz {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.join-quiz img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
 label {
   display: block;
   font-weight: bold;
