@@ -7,7 +7,7 @@ if (window.location.protocol === "file:") {
 // ========================================
 // 1. Quiz Questions Array
 // ========================================
-//Start Quiz,
+// Each answer is the position of the correct option, counting from zero.
 const questionBank = [
   {
     question: "What does HTML stand for?",
@@ -152,6 +152,7 @@ studentForm.addEventListener("submit", function (event) {
   }
 
   currentQuestion = 0;
+  // Keep one choice per shuffled question so students can go back and change an answer.
   selectedAnswers = new Array(questions.length).fill(null);
 
   quizFinished = false;
@@ -287,6 +288,7 @@ function updateAnsweredCount() {
 function startTimer() {
   clearInterval(timerInterval);
 
+  // Use a fixed finish time so switching browser tabs does not extend the quiz.
   deadline = Date.now() + quizDurationMs;
   timerInterval = setInterval(updateTimer, 1000);
   updateTimer();
@@ -341,6 +343,7 @@ submitBtn.addEventListener("click", function () {
 // ========================================
 
 function finishQuiz() {
+  // The timer and Submit button share this function. Only finish the attempt once.
   if (quizFinished) {
     return;
   }
@@ -355,6 +358,7 @@ function finishQuiz() {
 
   let unanswered = 0;
 
+  // Award one point per match and count skipped questions separately for the review.
   for (let i = 0; i < questions.length; i++) {
     if (selectedAnswers[i] === null) {
       unanswered++;
@@ -486,7 +490,7 @@ restartBtn.addEventListener("click", function () {
 });
 
 // ========================================
-// 15. Save Quiz Result to SQLite Database
+// 15. Send the score to Flask. Its database connection determines where the attempt is saved.
 // ========================================
 
 async function saveQuizResult(score) {

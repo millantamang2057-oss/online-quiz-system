@@ -1,5 +1,8 @@
+# Flask handles web requests. Gunicorn is a WSGI server that can run the app.
 Flask==3.1.2
 gunicorn
+# Load local settings from .env during development.
 python-dotenv>=1,<2
+# SQLAlchemy builds database queries. Psycopg connects to PostgreSQL.
 SQLAlchemy>=2,<3
 psycopg[binary]>=3.2,<4

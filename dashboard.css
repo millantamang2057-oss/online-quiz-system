@@ -37,7 +37,7 @@ header h2 {
   margin: 30px auto;
 }
 
-/* Statistics Cards */
+/* Show four summary cards in one row. The media queries below reduce the column count on smaller screens. */
 
 .statistics {
   display: grid;
@@ -92,6 +92,7 @@ header h2 {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+/* Let wide results tables scroll inside their container on narrow screens. */
 .table-wrapper {
   overflow-x: auto;
 }

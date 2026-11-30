@@ -151,7 +151,7 @@ button:disabled {
   width: 100%;
 }
 
-/* Hide Sections */
+/* JavaScript switches this class between registration, quiz, and results to show one stage at a time. */
 
 .hidden {
   display: none;
@@ -171,7 +171,7 @@ button:disabled {
   font-size: 18px;
 }
 
-/* Progress Bar */
+/* JavaScript changes the inner bar width to show the current question position. */
 
 .progress-container {
   width: 100%;
@@ -208,6 +208,7 @@ button:disabled {
   background-color: #dff2ff;
 }
 
+/* Highlight the whole answer row when its radio button is selected. */
 .option:has(input:checked) {
   background-color: #d4eaff;
   border-color: #1769aa;

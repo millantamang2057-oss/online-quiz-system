@@ -46,6 +46,7 @@
 
         <h3>Student Registration</h3>
 
+        <!-- Submitting this form starts the quiz and keeps the student details for the score record. -->
         <form id="studentForm">
           <label for="studentName"> Full Name: </label>
 
@@ -86,6 +87,7 @@
         <h2 id="questionText"></h2>
 
         <!-- Answer Options -->
+        <!-- JavaScript fills this container with the choices for the current question. -->
         <div id="optionsContainer"></div>
 
         <p id="answeredCount"></p>
@@ -103,6 +105,7 @@
       <!-- Result Section -->
       <section id="resultSection" class="hidden">
         <h2 id="resultHeading" tabindex="-1">Quiz Result</h2>
+        <!-- The score appears immediately. This separate message reports whether Flask saved it. -->
         <p id="saveStatus" role="status"></p>
 
         <table>

@@ -22,6 +22,7 @@ def admin_required(function):
 
         if not session.get("admin_logged_in"):
 
+            # The data endpoint returns an HTTP error. Page visitors go to the sign-in form.
             if request.path == "/results":
                 return jsonify({"error": "Unauthorized"}), 401
 
@@ -36,6 +37,7 @@ def init_admin(app):
 
     load_dotenv()
 
+    # Flask signs the session cookie and applies a 30-minute lifetime to permanent sessions.
     app.config.update(
         SECRET_KEY=os.environ["QUIZ_SECRET_KEY"],
         SESSION_COOKIE_HTTPONLY=True,
@@ -52,6 +54,7 @@ def init_admin(app):
 
         return session["csrf_token"]
 
+    # Match the hidden form token to this session before processing a login or logout.
     def verify_csrf():
         expected = session.get("csrf_token", "")
         received = request.form.get("csrf_token", "")
@@ -73,6 +76,7 @@ def init_admin(app):
             username = request.form.get("username", "")
             password = request.form.get("password", "")
 
+            # Check the submitted password against the stored hash before starting an admin session.
             if username == "admin" and check_password_hash(
                 password_hash, password
             ):
@@ -105,6 +109,7 @@ def init_admin(app):
             csrf_token=csrf_token()
         )
 
+    # Tell browsers to avoid storing private admin responses in their cache.
     @app.after_request
     def prevent_admin_cache(response):
         if request.path.startswith("/admin/") or request.path in (

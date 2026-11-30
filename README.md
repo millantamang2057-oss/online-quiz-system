@@ -87,6 +87,8 @@ changing the setting.
 
 ## Vercel deployment
 
+In `vercel.json`, `framework` selects Flask, `rewrites` maps the public QR image path to its Flask route, and `buildCommand` runs the database setup during deployment.
+
 Import the repository using the Flask preset. Connect a PostgreSQL database and
 set `DATABASE_URL`, `QUIZ_SECRET_KEY`, `QUIZ_ADMIN_PASSWORD_HASH`, and
 `QUIZ_HTTPS=1` in the production environment. Set the build command to

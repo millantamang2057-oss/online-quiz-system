@@ -16,7 +16,7 @@ __pycache__/
 # Mac system files
 .DS_Store
 
-# Environment variables
+# Keep local database credentials and session secrets out of Git.
 .env
 
 # VS Code settings

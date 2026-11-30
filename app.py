@@ -34,6 +34,7 @@ def javascript():
 @app.route("/save_result", methods=["POST"])
 def save_result():
 
+    # The browser sends the student details and its calculated score as JSON.
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
@@ -45,6 +46,7 @@ def save_result():
 
     total_questions = 10
 
+    # Require student details and a whole-number score within the ten-question range.
     if (
         not isinstance(student_name, str)
         or not student_name.strip()
@@ -57,6 +59,7 @@ def save_result():
 
     result = "Pass" if score >= 6 else "Fail"
 
+    # Save one attempt in a transaction. A successful insert is committed on exit.
     with engine.begin() as connection:
         connection.execute(quiz_results.insert().values(
             student_name=student_name.strip(),
@@ -78,6 +81,7 @@ def save_result():
 def results():
 
     with engine.connect() as connection:
+        # The dashboard requests these rows as JSON and displays the newest attempt first.
         records = connection.execute(
             quiz_results.select().order_by(quiz_results.c.id.desc())
         ).mappings()
