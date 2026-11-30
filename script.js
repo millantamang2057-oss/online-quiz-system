@@ -1,3 +1,9 @@
+// A file preview has no Flask server to handle the dashboard route.
+if (window.location.protocol === "file:") {
+  document.getElementById("adminSignIn").href =
+    "https://online-quiz-system-sooty-nine.vercel.app/dashboard";
+}
+
 // ========================================
 // 1. Quiz Questions Array
 // ========================================
