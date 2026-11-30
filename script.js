@@ -390,7 +390,11 @@ function finishQuiz() {
     resultStatus.className = "fail";
   }
 
+  const heading = document.getElementById("resultHeading");
+  heading.textContent = `Your score: ${score} out of ${questions.length} (${percentage.toFixed(0)}%) — ${resultStatus.textContent}`;
   showAnswerReview();
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: "start" });
   restartBtn.disabled = true;
   saveQuizResult(score).finally(() => {
     restartBtn.disabled = false;
