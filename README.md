@@ -135,3 +135,21 @@ Use fictional student information for testing.
 This project demonstrates the integration of frontend
 web technologies, backend programming and relational
 database management in a single web application.
+
+## Presentation script
+
+**Show the GitHub repository.**
+
+“Good morning, everyone. Our project is an Online Quiz System. This is our code on GitHub. Let me show you how it works.”
+
+**Open the live quiz and start with a demo name and ID.**
+
+“A student enters their name and ID to begin. The quiz has ten questions and a ten-minute timer. I can choose an answer and go back to change it.”
+
+**Click Submit Quiz and confirm.**
+
+“I’ll submit early so you can see my result. The page shows my score and lets me review my answers. Six out of ten is a pass.”
+
+**Show the admin dashboard.**
+
+“An admin can sign in here to see saved results. We built the backend with Python and Flask, stored the results in PostgreSQL, and hosted the site on Vercel. Thank you.”
