@@ -6,6 +6,7 @@ app = Flask(__name__)
 init_admin(app)
 
 # Display the homepage
+@app.route("/index.html")
 @app.route("/")
 def home():
     return send_from_directory(app.root_path, "index.html")

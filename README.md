@@ -69,6 +69,22 @@ Sign in to the dashboard with the username `admin` and your chosen password.
 
 Use Command Prompt for the Windows instructions.
 
+After starting Flask, open [the local quiz](http://127.0.0.1:5001/) or
+[the local dashboard](http://127.0.0.1:5001/dashboard). If you use VS Code
+Live Server, keep Flask running and set `liveServer.settings.proxy` in your
+workspace settings to forward requests to Flask. Restart Live Server after
+changing the setting.
+
+```json
+{
+  "liveServer.settings.proxy": {
+    "enable": true,
+    "baseUri": "/",
+    "proxyUri": "http://127.0.0.1:5001"
+  }
+}
+```
+
 ## Vercel deployment
 
 Import the repository using the Flask preset. Connect a PostgreSQL database and
