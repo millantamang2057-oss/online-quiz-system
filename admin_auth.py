@@ -22,8 +22,11 @@ def admin_required(function):
 
         if not session.get("admin_logged_in"):
 
-            # The data endpoint returns an HTTP error. Page visitors go to the sign-in form.
             if request.path == "/results":
+                # Browsers advertise HTML on navigation. API clients still receive a JSON error.
+                accepts = request.accept_mimetypes
+                if accepts["text/html"] > accepts["application/json"]:
+                    return redirect(url_for("admin_login", view="results"))
                 return jsonify({"error": "Unauthorized"}), 401
 
             return redirect(url_for("admin_login"))
@@ -84,6 +87,8 @@ def init_admin(app):
                 session["admin_logged_in"] = True
                 session.permanent = True
 
+                if request.args.get("view") == "results":
+                    return redirect(url_for("results"))
                 return redirect("/dashboard")
 
             error = "Invalid username or password."
