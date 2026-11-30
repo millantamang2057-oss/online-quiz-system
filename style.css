@@ -23,6 +23,18 @@ header {
   padding: 25px;
 }
 
+.quiz-nav {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.quiz-nav a {
+  color: white;
+  padding: 6px 10px;
+  text-underline-offset: 3px;
+}
+
 header h1 {
   margin: 0;
   font-size: 36px;
